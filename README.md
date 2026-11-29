@@ -147,7 +147,7 @@ The `concurrently` npm package allows executing multiple commands, concurrently.
 
 (This is why you see the `package.json` file on the root folder for the repo. It's important as it makes running two commands separately less of a hassle for me & you.)
 
-There's also a `database` folder meant to set up the project's database. It has all the necessary create & seeding scripts for the project (You'll have to create the database yourself and set up the `.env` file).
+There's also a `database` folder meant to set up the project's database. It has all the necessary create & seed testing scripts for the project (You'll have to create the database yourself and set up the `.env` file).
 
 ### API
 
