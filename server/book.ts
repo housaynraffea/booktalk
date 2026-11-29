@@ -163,14 +163,6 @@ export function createBookRouter(pool: Pool): Router {
             response.status(500).json({ error: "Popular books query failed" });
         }
     });
-
-    /*
-    -- Reviews per time window (for week / month / year)
-    --SELECT    AS last_week,
-    --       count(*) FILTER (WHERE created_at >= now() - interval '30 days')  AS last_month,
-    --       count(*) FILTER (WHERE created_at >= now() - interval '365 days') AS last_year
-    --FROM public."REVIEW";
-    */
     
     router.get("/:key", async(request, response) => {
         try {
