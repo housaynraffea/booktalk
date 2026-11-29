@@ -82,7 +82,7 @@ Imports across the client's folders use the `@/` prefix, which maps to `src/`
 
 The client (by default, assuming you're running the developer version) listens on port 5173. It DOES get requests from the server's port (3000). This is configured in the client's `vite.config.ts` file. This is how the project is set up, in the `main.tsx` file:
 
-```ts
+```tsx
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
@@ -98,7 +98,7 @@ createRoot(document.getElementById('root')!).render(
 
 `BrowserRouter` is react's own client-side router. `AuthProvider` sets up everything related to the user that is logged in (session cookies, whether they are logged in or not). `SettingsProvider` takes care of the client's user settings and saves them in the form of cookies. `AppRoutes` is the route table defined by the project;
 
-```ts
+```tsx
 <Routes>
   <Route path="/" element={<Home />} />
   <Route path="/login" element={<Login />} />
