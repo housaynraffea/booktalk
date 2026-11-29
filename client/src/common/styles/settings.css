@@ -53,6 +53,26 @@ div.settingsContent {
   gap: 1rem;
 }
 
+.profilePictureUpload {
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem;
+  color: var(--accent-text);
+  background-color: var(--accent3);
+  cursor: pointer;
+}
+
+.profilePictureDelete {
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem;
+  color: var(--accent-text);
+  background-color: var(--error-bg);
+  cursor: pointer;
+}
+
 .profileInfoDisplayName input {
   display: flex;
   border: none;
@@ -111,4 +131,51 @@ h2 {
   display: flex;
   border: none;
   background: none;
+}
+
+.settingsSaveRow {
+  display: flex;
+  flex-direction: row;
+  margin: 1rem;
+  margin-left: 0;
+  gap: 1rem;
+}
+
+.settingsSave {
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem;
+  color: var(--accent-text);
+  background-color: var(--accent3);
+  cursor: pointer;
+}
+
+.settingsSave:disabled {
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem;
+  color: rgb(125, 125, 125);
+  background-color: var(--accent4);
+  cursor: pointer;
+}
+
+.settingsLogout {
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem;
+  color: var(--accent-text);
+  background-color: var(--error-bg);
+  cursor: pointer;
+}
+
+.settingsSelector {
+  display: inherit;
+  height: 1.75rem;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }

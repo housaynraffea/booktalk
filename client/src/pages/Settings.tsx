@@ -90,12 +90,14 @@ const Settings = () => {
     form.favourite_book?.key !== savedAccount.favourite_book?.key);
   
   const handleLogout = async () => {
-    try {
-      await logout();
-    }
-    catch (error) {
-      const text = error instanceof Error ? error.message : 'Could not log out';
-      setMessage({ kind: 'error', text: text});
+    if (confirm("Are you sure you want to Log out?")) {
+      try {
+        await logout();
+      }
+      catch (error) {
+        const text = error instanceof Error ? error.message : 'Could not log out';
+        setMessage({ kind: 'error', text: text});
+      }
     }
   };
 
@@ -211,10 +213,11 @@ const Settings = () => {
                             hidden
                           />
                           <div className="profilePictureButtons">
-                            <button type="button" disabled={isUploading} onClick={() => fileInputRef.current?.click()}>
+                            <button className="profilePictureUpload" type="button" disabled={isUploading} onClick={() => fileInputRef.current?.click()}>
                               {isUploading ? 'Uploading...' : 'Upload'}
                             </button>
-                            <button type="button" disabled={isUploading} onClick={handleProfilePictureDelete}>
+
+                            <button className="profilePictureDelete" type="button" disabled={isUploading} onClick={handleProfilePictureDelete}>
                               Delete
                             </button>
                           </div>
@@ -270,11 +273,10 @@ const Settings = () => {
                           {isSaving ? "Saving" : "Save"}
                         </button>
                         {message && <p className={`settingsMessage-${message?.kind}`}>{message.text}</p>}
+                        <button className="settingsLogout" type="button" onClick={() => handleLogout()}>Log out</button>
                       </div>
                     </form>
                   )}
-                  <button type="button" onClick={() => handleLogout()}>Log out</button>
-
                 </div>
               </>
             )}
@@ -283,7 +285,8 @@ const Settings = () => {
             <div id="home" className="settingsHome">
               <div className="settingsItem">
                 <p>Theme: </p>
-                <select 
+                <select
+                  className="settingsSelector"
                   value={theme} 
                   onChange={e => setTheme(e.target.value)}>
                   <option value="dark">Dark mode</option>
