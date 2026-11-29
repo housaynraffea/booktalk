@@ -61,23 +61,23 @@ export function createBookRouter(pool: Pool): Router {
                     FROM "REVIEW"
                     WHERE account_id = $1
                 ),
-                like_me AS (
+                friend AS (
                     SELECT r.account_id, COUNT(*) AS agreements FROM "REVIEW" r
                     JOIN me ON me.book_key = r.book_key
                     WHERE r.account_id <> $1 AND ABS(r.stars - me.stars) <= 1
                     GROUP BY r.account_id HAVING COUNT(*) >= 2
                 ),
-                candidates AS (
-                    SELECT r.book_key, SUM(lm.agreements)::int as score, COUNT(*)::int AS recommendees
+                recommends AS (
+                    SELECT r.book_key, SUM(f.agreements)::int as score, COUNT(*)::int AS books
                     FROM "REVIEW" r
-                    JOIN like_me lm ON lm.account_id = r.account_id
+                    JOIN friend f ON f.account_id = r.account_id
                     WHERE r.stars >= 4 AND r.book_key NOT IN (SELECT book_key FROM me)
                     GROUP BY r.book_key
                 )
-                SELECT b.key, b.title, b.cover, c.score, c.recommendees
-                FROM candidates c
-                JOIN public."BOOK" b ON b.key = c.book_key
-                ORDER BY c.score DESC, c.recommendees DESC
+                SELECT b.key, b.title, b.cover, r.score, r.books
+                FROM recommends r
+                JOIN public."BOOK" b ON b.key = r.book_key
+                ORDER BY r.score DESC, r.books DESC
                 LIMIT 5;`,
                 [account_id]
             );
