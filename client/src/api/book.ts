@@ -10,15 +10,12 @@ export type PopularBook = {
     key: string;
     title: string;
     cover: number | null;
-    stars: string;
 }
 
 export type RecommendedBook = {
     key: string;
     title: string;
     cover: number | null;
-    score: number;
-    recommenders: number;
 };
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -33,9 +30,9 @@ export async function searchBooks(searchText: string, signal: AbortSignal): Prom
     return data.books;
 }
 
-export async function getBook(searchText: string, signal: AbortSignal): Promise<Book | null> {
+export async function getBook(key: string, signal: AbortSignal): Promise<Book | null> {
     const response = await fetch(
-        `${API_URL}/books/${encodeURIComponent(searchText)}`,
+        `${API_URL}/books/${encodeURIComponent(key)}`,
         { signal });
     
     if (response.status === 400) return null;
@@ -67,7 +64,7 @@ export async function getAccountRecommendedBooks(account_id: number, signal: Abo
     return data.books;
 }
 
-export function coverURL(coverId: number | null, size: "S" | "M" | "L" = "M") {
-    if (!coverId) return "/cover-placeholder.svg"
-    return `https://covers.openlibrary.org/b/id/${coverId}-${size}.jpg`;
+export function coverURL(cover_id: number | null, size: "S" | "M" | "L" = "M") {
+    if (!cover_id) return "/cover-placeholder.svg"
+    return `https://covers.openlibrary.org/b/id/${cover_id}-${size}.jpg`;
 }
