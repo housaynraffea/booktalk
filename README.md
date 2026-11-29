@@ -4,6 +4,8 @@
 
 **BookTalk** is a 'social' book-reviewing website where users can search for and *review* books that they have read (by putting *1-5 stars* and an *optional description* of the review), and where other users can also *comment* on the reviews. On the homepage, you can find *recommended books* (for you), and *popular books* (for everyone). The user can decide if they want to remove these two features from the homepage in the website's *settings*. Other things you can do in the *settings* page are (for example), change your profile picture, username and password, change the website's theme, and more.
 
+Some features weren't implemented because they were either out of scope, or that I didn't have enough time to implement them before the deadline (1. December).
+
 BookTalk uses the monthly dumps from the Open Library API for the following features in the project:
 
 - Searching for books, or for your favorite books in the settings page (either by book title or book author)
@@ -177,6 +179,8 @@ In the API chapters below, another column shows whether or not the user needs an
 |GET|/books/:key/reviews|Get all reviews from one book|No|
 |POST|/books/:key/reviews|Create/Update a review|Yes|
 
+Book reviews can be updated over time. The reason as to why there isn't a PATCH here (in place of, or next to the POST method) is because you would have to create a review first to update it.
+
 #### Accounts API
 
 |Method|End point|Description|Requires login|
@@ -187,6 +191,11 @@ In the API chapters below, another column shows whether or not the user needs an
 |GET|/accounts/:account_id/reviews|Get all reviews from one account|No|
 |GET|/accounts/by-username/:username|Get an account by its username|No|
 |PATCH|/accounts/me|Update account information|Yes|
+|PUT|/me/profile-picture|Upload a profile picture|Yes|
+|DELETE|/me/profile-picture|Delete your own profile picture|Yes|
+|GET|/:account_id/profile-picture|Get an account's profile picture|No|
+
+You should know that there isn't any censorship placed on usernames, display names, bios, and profile pictures. While I know I can achieve this with blacklists, its more difficult to do so with profile pictures.
 
 #### Review API
 
@@ -197,6 +206,8 @@ In the API chapters below, another column shows whether or not the user needs an
 |GET|/reviews/:review_id/comments|Get all comments in one review|No|
 |POST|/reviews/:review_id/comments|Create a comment in one review|Yes|
 |DELETE|/reviews/comments/:comment_id|Delete your comment from a review|Yes|
+
+The wording is intentional here. You can only delete YOUR own comment from a review. The owner of a review can only delete their own review. They can't delete other users' commments from a review (Nor is there an option implemented to not allow comments on a review).
 
 ## Website
 
