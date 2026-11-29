@@ -38,6 +38,7 @@
     border-radius: 5px;
     background: var(--accent4);
     color: var(--text);
+    cursor: pointer;
 }
 
 .bookReviewUserInfo {

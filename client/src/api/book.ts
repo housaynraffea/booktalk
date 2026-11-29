@@ -43,9 +43,9 @@ export async function getBook(searchText: string, signal: AbortSignal): Promise<
     return await response.json();
 }
 
-export async function getPopularBooks(signal: AbortSignal): Promise<PopularBook[]> {
+export async function getPopularBooks(timeframe: string, signal: AbortSignal): Promise<PopularBook[]> {
     const response = await fetch(
-        `${API_URL}/books/popular`,
+        `${API_URL}/books/popular/${timeframe}`,
         { signal });
     
     if (response.status === 400) return [];

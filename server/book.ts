@@ -95,12 +95,13 @@ export function createBookRouter(pool: Pool): Router {
         }
     });
     
-    router.get("/popular", async(request, response) => {
+    router.get("/popular/this-week", async(request, response) => {
         try {
             const result = await pool.query(
                 `SELECT b.key, b.title, b.cover,
                     ROUND(AVG(r.stars)::numeric, 2) AS avg_stars, COUNT(*) AS reviews
                     FROM public."REVIEW" r JOIN public."BOOK" b ON b.key = r.book_key
+                    WHERE created_at >= now() - interval '7 days'
                 GROUP BY b.key, b.title, b.cover ORDER BY reviews DESC, avg_stars DESC LIMIT 5;`
             );
     
@@ -116,6 +117,60 @@ export function createBookRouter(pool: Pool): Router {
             response.status(500).json({ error: "Popular books query failed" });
         }
     });
+
+    router.get("/popular/this-month", async(request, response) => {
+        try {
+            const result = await pool.query(
+                `SELECT b.key, b.title, b.cover,
+                    ROUND(AVG(r.stars)::numeric, 2) AS avg_stars, COUNT(*) AS reviews
+                    FROM public."REVIEW" r JOIN public."BOOK" b ON b.key = r.book_key
+                    WHERE created_at >= now() - interval '30 days'
+                GROUP BY b.key, b.title, b.cover ORDER BY reviews DESC, avg_stars DESC LIMIT 5;`
+            );
+    
+            if (result.rows.length === 0) {
+                response.status(404).json({ error: "Not found" });
+                return;
+            }
+    
+            response.json({ books: result.rows });
+        }
+        catch (error) {
+            console.log("Error executing query:", error);
+            response.status(500).json({ error: "Popular books query failed" });
+        }
+    });
+
+    router.get("/popular/this-year", async(request, response) => {
+        try {
+            const result = await pool.query(
+                `SELECT b.key, b.title, b.cover,
+                    ROUND(AVG(r.stars)::numeric, 2) AS avg_stars, COUNT(*) AS reviews
+                    FROM public."REVIEW" r JOIN public."BOOK" b ON b.key = r.book_key
+                    WHERE created_at >= now() - interval '365 days'
+                GROUP BY b.key, b.title, b.cover ORDER BY reviews DESC, avg_stars DESC LIMIT 5;`
+            );
+    
+            if (result.rows.length === 0) {
+                response.status(404).json({ error: "Not found" });
+                return;
+            }
+    
+            response.json({ books: result.rows });
+        }
+        catch (error) {
+            console.log("Error executing query:", error);
+            response.status(500).json({ error: "Popular books query failed" });
+        }
+    });
+
+    /*
+    -- Reviews per time window (for week / month / year)
+    --SELECT    AS last_week,
+    --       count(*) FILTER (WHERE created_at >= now() - interval '30 days')  AS last_month,
+    --       count(*) FILTER (WHERE created_at >= now() - interval '365 days') AS last_year
+    --FROM public."REVIEW";
+    */
     
     router.get("/:key", async(request, response) => {
         try {

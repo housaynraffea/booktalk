@@ -3,6 +3,14 @@ div.settingsContent {
   height: 100px;
 }
 
+.settingsContent h1, h2 {
+  color: var(--text) !important;
+}
+
+.profileInfoUsername p {
+  color: var(--accent-text) !important;
+}
+
 /* On screens that are less than 700px wide, make the sidebar into a topbar */
 @media screen and (max-width: 700px) {
   .settingsSidebar {

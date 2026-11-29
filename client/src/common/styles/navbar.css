@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  height: 0.5rem;
+  height: var(--navbar-height);
   align-items: center;
   justify-content: center;
   padding: 1rem;

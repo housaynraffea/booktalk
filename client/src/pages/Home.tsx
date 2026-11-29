@@ -18,6 +18,7 @@ const Home = () => {
 
   const [popularBooks, setPopularBooks] = useState<PopularBook[]>([]);
   const [popularBookError, setPopularBookError] = useState<string | null>(null);
+  const [timeframe, setTimeframe] = useState<string>('this-week');
 
   const isLoggedIn = !isAuthLoading && user !== null;
   
@@ -46,23 +47,19 @@ const Home = () => {
   const [popularQuote] = useState(() => randomize(popularRandomQuotes));
   const [welcomeQuote] = useState(() => randomize(welcomeRandomQuotes));
 
-  const popularityTimeframe = [
-    "This week", 
-    "This month", 
-    "This year"
-  ];
-  
   useEffect(() => {
     if (!showRecommended || !user) return;
 
     const abortController = new AbortController();
     setRecommendedBookError(null);
+    setRecommendedBooks([]);
 
     getAccountRecommendedBooks(user.account_id, abortController.signal)
       .then(setRecommendedBooks)
       .catch((error) => {
         if (error instanceof DOMException && error.name === 'AbortError') return;
-        setRecommendedBookError('Could not find recommended books! (Start by reviewing a book!)');
+        setRecommendedBooks([]);
+        setRecommendedBookError('Could not find recommended books!');
       })
 
     return () => abortController.abort();
@@ -70,19 +67,21 @@ const Home = () => {
 
   useEffect(() => {
     if (!showPopular) return;
-
+    
     const abortController = new AbortController();
     setPopularBookError(null);
+    setPopularBooks([]);
 
-    getPopularBooks(abortController.signal)
+    getPopularBooks(timeframe, abortController.signal)
       .then(setPopularBooks)
       .catch((error) => {
         if (error instanceof DOMException && error.name === 'AbortError') return;
+        setPopularBooks([]);
         setPopularBookError('Could not find popular books!');
       })
-
+    
     return () => abortController.abort();
-  }, [showRecommended]);
+  }, [showPopular, timeframe]);
 
   return (
     <div>
@@ -122,10 +121,12 @@ const Home = () => {
             <div className="bookSuggestionPanelHeader">
               <div className="popularRandomQuote recommended-color"><p>{popularQuote}</p></div>
               <h3>Popular</h3>
-              <select className="popularityTimeFrameSelector">
-                <option>{popularityTimeframe[0]}</option>
-                <option>{popularityTimeframe[1]}</option>
-                <option>{popularityTimeframe[2]}</option>
+              <select className="popularityTimeFrameSelector"
+                value={timeframe}
+                onChange={e => setTimeframe(e.target.value)}>
+                <option value="this-week">This week</option>
+                <option value="this-month">This month</option>
+                <option value="this-year">This year</option>
               </select>
             {popularBookError && <p>{popularBookError}</p>}
             </div>

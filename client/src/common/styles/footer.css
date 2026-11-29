@@ -5,7 +5,8 @@
     background-color: black;
     color: white;
     font-size: 12px;
+    height: var(--footer-height);
 
     /* doesn't really work... */
-    margin-top: auto;
+    margin-top: auto !important;
 }

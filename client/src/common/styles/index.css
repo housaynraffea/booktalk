@@ -2,6 +2,8 @@
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+  --navbar-height: 0.5rem;
+  --footer-height: 1rem;
   
   --error-bg: red;
   --error: white;
@@ -77,8 +79,7 @@
 }
 
 #root {
-  margin: 0 auto;
-  min-height: 100vh;
+  min-height: calc(100% - var(--navbar-height) + var(--footer-height));
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
