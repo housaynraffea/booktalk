@@ -29,7 +29,6 @@ SELECT setseed(0.42);  -- same "random" data every run (same session)
 -- ---------- clean up old seed data ----------
 --DELETE FROM public."ACCOUNT" WHERE email LIKE '%@seed.test';
 -- ---------- users ----------
--- bcrypt cost 12, $2a$ prefix: compatible with bcryptjs in auth.ts
 WITH pw AS (
     SELECT crypt('testpassword123', gen_salt('bf', 12)) AS hash
 )
@@ -128,9 +127,3 @@ JOIN seed_users u      ON u.account_id <> r.account_id
 WHERE random() < 0.15;
 
 COMMIT;
-
--- Reviews per time window (for week / month / year)
---SELECT count(*) FILTER (WHERE created_at >= now() - interval '7 days')   AS last_week,
---       count(*) FILTER (WHERE created_at >= now() - interval '30 days')  AS last_month,
---       count(*) FILTER (WHERE created_at >= now() - interval '365 days') AS last_year
---FROM public."REVIEW";
