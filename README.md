@@ -30,11 +30,16 @@ Unfortunately, since I know this is public, and since I know that many people ca
 
 ## Get started
 
-1. Clone the project and run `npm install` after to install the project's dependencies:
+1. Clone the project and run `npm install` in each folder (including root) after to install the project's dependencies:
 
 ```bash
 git clone https://github.com/housaynraffea/booktalk.git
 cd booktalk
+npm install
+cd client
+npm install
+cd ..
+cd server
 npm install
 ```
 
