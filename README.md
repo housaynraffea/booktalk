@@ -2,8 +2,9 @@
 
 <img src="./client/public/favicon.svg" alt="BookTalk Icon" width="200"/>
 
-> AI declaration
-> Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps (You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database's own setup instructions). Claude Sonnet 5.5 was also used to create the seed-tests necessary to test the algorithms (`seed_test.sql`). Everything else is made by me.
+> #### AI declaration
+> 
+> Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps (You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database's own setup instructions). Claude was also used to generate the seed-tests necessary to test the algorithms for BookTalk (`seed_test.sql`). Everything else is made by me.
 
 **BookTalk** is a 'social' book-reviewing website where users can search for and *review* books that they have read (by putting *1-5 stars* and an *optional description* of the review), and where other users can also *comment* on the reviews. On the homepage, you can find *recommended books* (for you), and *popular books* (for everyone). The user can decide if they want to remove these two features from the homepage in the website's *settings*. Other things you can do in the *settings* page are (for example), change your profile picture, username and password, change the website's theme, and more.
 
