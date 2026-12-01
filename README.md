@@ -4,9 +4,9 @@
 
 > #### Declaration of AI use
 > 
-> Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps. You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database's own setup instructions. The database setup instructions were written by me. This resulted in making importing more books in the future easier if, for example, I wanted to host the project somewhere where the database is capable of storing more than 10 million books. Not every single book can be represented, though.
+> Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps. You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database setup instructions. The instructions were written by me. This made importing books easier if, for example, I wanted to host the project somewhere where the database is capable of storing more than 10 million books.
 >
-> Claude was also used to generate the seed-tests necessary to test if the 'Recommended' and 'Popular' algorithms for BookTalk worked as they should (`seed_test.sql` in the database folder). 
+> Claude was also used to generate the seed tests necessary to test if the 'Recommended' and 'Popular' algorithms for BookTalk worked as they should (`seed_test.sql` in the database folder). 
 >
 > The output was manually read, researched, changed and tested so that I could get a better understanding of the generated script & queries. Everything else in the project is made by me.
 
