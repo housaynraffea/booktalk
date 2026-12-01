@@ -8,7 +8,7 @@
 >
 > Claude was also used to generate the seed tests necessary to test if the 'Recommended' and 'Popular' algorithms for BookTalk worked as they should (`seed_test.sql` in the database folder). 
 >
-> The output was manually read and revised so that I could get a better understanding of the generated script & queries, and also tested it to make sure it worked properly. Everything else in the project is made by me.
+> The output was manually read and revised so that I could get a better understanding of the generated script & queries, and also tested the script and queries to make sure they worked properly. Everything else in the project is made by me.
 
 **BookTalk** is a 'social' book-reviewing website where users can search for and *review* books that they have read (by putting *1-5 stars* and an *optional description* of the review), and where other users can also *comment* on the reviews. On the homepage, you can find *recommended books* (for you), and *popular books* (for everyone). The user can decide if they want to remove these two features from the homepage in the website's *settings*. Other things you can do in the *settings* page are (for example), change your profile picture, username and password, change the website's theme, and more.
 
