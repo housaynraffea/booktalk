@@ -2,7 +2,7 @@
 
 <img src="./client/public/favicon.svg" alt="BookTalk Icon" width="200"/>
 
-> #### AI declaration
+> #### Declaration of AI use
 > 
 > Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps (You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database's own setup instructions). Claude was also used to generate the seed-tests necessary to test the algorithms for BookTalk (`seed_test.sql`). Everything else is made by me.
 
