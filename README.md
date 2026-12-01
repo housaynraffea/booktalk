@@ -6,7 +6,7 @@
 > 
 > Claude Sonnet 5.5 was used to create the `load_dumps.py` script and the book queries necessary to set up book data for the "BOOK"-table using Open Library's monthly data dumps (You can find the 'book_add_raw_data()' query in the `book.sql`-file under the database folder, as well as the database's own setup instructions. These instructions were written by me). This resulted in making importing more books in the future way easier if I wanted to host the project somewhere where the database is big enough.
 >
-> Claude was also used to generate the seed-tests necessary to test the 'Recommended' and 'Popular' algorithms for BookTalk (`seed_test.sql` in the database folder). 
+> Claude was also used to generate the seed-tests necessary to test if the 'Recommended' and 'Popular' algorithms for BookTalk worked as they should (`seed_test.sql` in the database folder). 
 >
 > The output was manually read, researched and changed so that I could get a better understanding of the generated script & queries. Everything else is made by me.
 
